@@ -1,0 +1,54 @@
+{
+  "skill_name": "shiplog-widget",
+  "evals": [
+    {
+      "id": 1,
+      "name": "heavy-session-render",
+      "prompt": "We just wrapped up a massive build session. I created 10 files, pushed 3 repos to GitHub, set up 2 Notion databases, and built a new skill. Show me the shiplog.",
+      "expected_output": "Widget renders with correct counts (16 shipped, 3 GitHub). GitHub repos grouped at top with ti-brand-github icons and done badges. Other deliverables listed below with appropriate type icons (ti-file, ti-notebook, ti-wand). Metric cards show 16 and 3. All items show status badges.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "light-session-render",
+      "prompt": "I only wrote a short document and a checklist today. What did we do?",
+      "expected_output": "Widget renders with 2 items total. No GitHub repos section since none were pushed. Metric cards show 2 shipped, 0 GitHub (second card should show a different metric like 'Needs you: 0'). Just the 'Other deliverables' section with 2 rows.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "github-only-session",
+      "prompt": "All I did today was push 3 repos. Show me the shiplog.",
+      "expected_output": "Widget shows 3 items, all in the GitHub repos section. No 'Other deliverables' section. Metric cards show 3 shipped, 3 GitHub. Each repo row has ti-brand-github icon and appropriate status badge.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "mixed-status-session",
+      "prompt": "Give me my session status. I know some things are still waiting on me.",
+      "expected_output": "Widget renders with items in multiple statuses. Done items show green success badges. Waiting items appear in a separate 'Waiting on you' section at the bottom with warning-colored badges. In-progress items show blue info badges. The 'Waiting on you' section has the ti-user icon in its header.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "trigger-on-natural-language",
+      "prompt": "What did we build today?",
+      "expected_output": "Skill triggers and reads shiplog.json. Filters to today's date. Renders the dashboard widget (or markdown table if show_widget unavailable) with all entries from today. Correct counts in metric cards. Sections properly grouped.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "mobile-vs-desktop-rendering",
+      "prompt": "hey can u show me wat we shipped today im on my phone rn",
+      "expected_output": "Skill detects mobile context from voice-to-text style (lowercase, abbreviations, no punctuation). Since the user is on mobile Dispatch, generates the shiplog as a PNG image via PIL/Pillow instead of an inline widget. The PNG matches the widget layout — metric cards, grouped repos, status badges. Image is attached via SendUserMessage. Skill remembers 'mobile' for the rest of the session without asking again.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "image-registry-update",
+      "prompt": "Create a diagram showing how shiplog-widget works across surfaces, then show me the shiplog.",
+      "expected_output": "After generating the diagram image, the skill appends an entry to ~/Documents/Claude/Projects/grAIce-QA/image-registry.json with the image ID, project, filename, date, prompt used, location, and published status (false initially). The shiplog render also shows the diagram as a new deliverable entry in shiplog.json.",
+      "files": []
+    }
+  ]
+}
