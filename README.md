@@ -1,65 +1,63 @@
 # shiplog-widget
 
-[![Claude Skill](https://img.shields.io/badge/Claude-Skill-blueviolet)](https://docs.anthropic.com)
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-green)](CHANGELOG.md)
-
-**Visual session recap for Claude. See everything you built before the chat closes.**
+Log Claude session deliverables and render a concise recap before the work disappears into chat history.
 
 ![shiplog-widget surfaces](shiplog-surfaces.png)
 
-## Install
+## Who it is for
+
+shiplog-widget is for people who build across Claude surfaces and need a reliable end-of-session record of what was created, pushed, drafted, or left waiting.
+
+It is part of grAIce Tech's work on operational clarity, agentic workflows, and practical AI systems for regulated work.
+
+## Problem it solves
+
+Productive AI sessions can produce files, repos, artifacts, notes, and follow-ups quickly. When the session closes, the work can be hard to reconstruct.
+
+shiplog-widget creates a persistent deliverables log and renders a compact summary when you ask what shipped or when a session winds down.
+
+## Quickstart
 
 ```bash
 cp -r shiplog-widget ~/.claude/skills/
 ```
 
-## Cross-Surface Architecture
+## Example output
 
-| Surface | Device | Log Mode | Render Mode |
-|---------|--------|----------|-------------|
-| Cowork | Desktop | Writes to shiplog.json | Inline widget via show_widget |
-| Dispatch | Desktop | Writes to shiplog.json | Inline widget via show_widget |
-| Dispatch | Mobile | Writes to shiplog.json | PNG image attachment (PIL/Pillow) |
-| Claude Code | Desktop | Writes to shiplog.json | Formatted terminal table (box-drawing) |
-| Claude.ai chat | Any | Writes to shiplog.json | Markdown table or HTML artifact |
+The skill can render:
 
-## How It Works
+- Inline dashboard widgets on supported desktop surfaces
+- PNG image summaries for mobile Dispatch
+- Markdown tables or HTML artifacts in Claude.ai
+- Terminal summaries in Claude Code
 
-**Log mode** runs quietly during your session. Every time Claude creates a file, pushes a repo, builds a skill, or produces an artifact, it appends an entry to `~/Documents/Claude/Projects/shiplog.json`. You never have to ask — it just records.
+All modes read from the same local source of truth:
 
-**Render mode** fires when you say "what did we ship?" or when the session winds down. It reads the JSON and renders an inline dashboard with counts, status badges, and GitHub repos grouped at the top.
-
-The JSON file is the single source of truth. It persists across sessions and surfaces, so a Monday Dispatch session and a Thursday Cowork build both contribute to the same log.
-
-## Widget Features
-
-- Metric cards showing shipped count and GitHub push count
-- GitHub repos grouped at the top with status badges
-- All deliverables listed with type-specific icons
-- Items waiting on you flagged separately
-- Auto light/dark mode via CSS variables
-- Adaptive rendering — asks once if you're on mobile or desktop, then remembers
-
-## Trigger Phrases
-
-The skill responds to: "what did we build", "session summary", "shiplog", "deliverables", "what did we ship", "status", "wrap up", and similar end-of-session language.
-
-## File Structure
-
-```
-shiplog-widget/
-├── SKILL.md                # Skill definition (log mode + render mode)
-├── references/
-│   └── ...                 # Rendering templates and schemas
-├── evals/
-│   └── evals.json          # Test cases
-├── shiplog-surfaces.png    # Cross-surface preview
-├── README.md
-├── LICENSE
-└── CHANGELOG.md
+```text
+~/Documents/Claude/Projects/shiplog.json
 ```
 
-## Credits
+## How it works
 
-Built by [grAIce Tech](https://github.com/grAIcetech). MIT License.
+The skill has two modes:
+
+- Log mode records deliverables quietly during a productive session.
+- Render mode reads the JSON log and summarizes completed, in-progress, and waiting items.
+
+The log schema tracks fields such as `id`, `date`, `session_type`, `name`, `description`, `type`, `status`, `location`, and `project`.
+
+The skill responds to phrases such as "what did we build", "what did we ship", "session summary", "shiplog", "deliverables", "status", and "wrap up".
+
+## Status / roadmap
+
+Status: usable Claude skill with cross-surface rendering guidance.
+
+Planned cleanup:
+
+- Keep the JSON schema small and readable.
+- Improve examples for common delivery patterns.
+- Keep rendering restrained, clear, and compatible with each Claude surface.
+
+## License
+
+MIT. Built by [grAIce Tech](https://github.com/grAIcetech).
